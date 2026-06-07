@@ -34,13 +34,13 @@ export default function Hero() {
         sizes="100vw"
       />
 
-      {/* Dark gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-black/60 via-brand-black/20 to-brand-black/70" />
+      {/* Brand blue gradient overlay — azul en navbar, negro al pie */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1A4FAF]/80 via-[#2E7DD1]/20 to-black/90" />
 
       {/* Content */}
       <div
         ref={textRef}
-        className="absolute inset-0 flex flex-col justify-end pb-20 md:pb-28 px-8 md:px-16 lg:px-24"
+        className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-28 px-6 md:px-16 lg:px-24"
         style={{
           opacity: 0,
           transform: "translateY(20px)",
@@ -50,21 +50,21 @@ export default function Hero() {
         <p className="text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-brand-accent mb-5 font-medium">
           Santiago, Chile
         </p>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-light text-brand-white leading-[1.05] max-w-3xl mb-8 tracking-tight">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-light text-brand-white leading-[1.05] max-w-3xl mb-6 md:mb-8 tracking-tight">
           La bicicleta
           <br />
           <em className="not-italic font-extralight text-brand-gray-200">
             es el camino.
           </em>
         </h1>
-        <p className="text-sm md:text-base text-brand-gray-300 max-w-md mb-12 leading-relaxed font-light tracking-wide">
+        <p className="text-sm md:text-base text-brand-blue-light max-w-xs md:max-w-md mb-8 md:mb-12 leading-relaxed font-light tracking-wide">
           Taller especializado en reparación, personalización y venta de bicicletas
           urbanas, de ruta y gravel.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           <button
             onClick={scrollToServices}
-            className="inline-flex items-center gap-3 border border-brand-white text-brand-white text-[11px] tracking-[0.25em] uppercase px-8 py-4 hover:bg-brand-white hover:text-brand-black transition-all duration-400 w-fit group"
+            className="inline-flex items-center gap-3 bg-brand-gradient text-white text-[11px] tracking-[0.25em] uppercase px-8 py-4 hover:opacity-90 transition-all duration-300 w-fit group shadow-lg shadow-brand-blue/30"
           >
             Nuestros servicios
             <svg
@@ -87,7 +87,7 @@ export default function Hero() {
                 .querySelector("#productos")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
-            className="inline-flex items-center gap-3 text-brand-gray-300 text-[11px] tracking-[0.25em] uppercase px-8 py-4 hover:text-brand-white transition-colors duration-300 w-fit"
+            className="inline-flex items-center gap-3 border border-brand-blue-light/60 text-brand-blue-light text-[11px] tracking-[0.25em] uppercase px-8 py-4 hover:border-white hover:text-white transition-colors duration-300 w-fit"
           >
             Ver productos
           </button>
@@ -95,9 +95,9 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 right-8 md:right-16 flex flex-col items-center gap-2">
-        <div className="w-px h-16 bg-gradient-to-b from-transparent to-brand-gray-500" />
-        <span className="text-[9px] tracking-[0.3em] uppercase text-brand-gray-500 rotate-90 origin-center translate-y-4">
+      <div className="absolute bottom-6 right-4 md:right-16 flex flex-col items-center gap-2">
+        <div className="w-px h-16 bg-gradient-to-b from-transparent to-brand-blue-light/60" />
+        <span className="text-[9px] tracking-[0.3em] uppercase text-brand-blue-light/60 rotate-90 origin-center translate-y-4">
           scroll
         </span>
       </div>

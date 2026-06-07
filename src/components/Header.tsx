@@ -30,9 +30,9 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-600 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-brand-black/95 backdrop-blur-sm border-b border-brand-gray-800"
+            ? "bg-white/95 backdrop-blur-sm shadow-sm border-b border-brand-blue-light/30"
             : "bg-transparent"
         }`}
       >
@@ -46,9 +46,9 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="Bikecraft"
-              width={140}
-              height={48}
-              className="h-10 w-auto object-contain"
+              width={200}
+              height={64}
+              className="h-10 md:h-14 w-auto object-contain"
               priority
             />
           </button>
@@ -59,7 +59,11 @@ export default function Header() {
               <button
                 key={link.href}
                 onClick={() => handleNav(link.href)}
-                className="text-[11px] tracking-widest uppercase text-brand-gray-300 hover:text-brand-white transition-colors duration-300 relative group"
+                className={`text-[11px] tracking-widest uppercase transition-colors duration-300 relative group ${
+                  scrolled
+                    ? "text-brand-ink hover:text-brand-blue"
+                    : "text-white/90 hover:text-white"
+                }`}
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-brand-accent transition-all duration-400 group-hover:w-full" />
@@ -74,19 +78,19 @@ export default function Header() {
             aria-label="Menú"
           >
             <span
-              className={`block w-6 h-px bg-brand-white transition-all duration-300 ${
-                menuOpen ? "rotate-45 translate-y-[9px]" : ""
-              }`}
+              className={`block w-6 h-px transition-all duration-300 ${
+                scrolled ? "bg-brand-ink" : "bg-white"
+              } ${menuOpen ? "rotate-45 translate-y-[9px]" : ""}`}
             />
             <span
-              className={`block w-6 h-px bg-brand-white transition-all duration-300 ${
-                menuOpen ? "opacity-0" : ""
-              }`}
+              className={`block w-6 h-px transition-all duration-300 ${
+                scrolled ? "bg-brand-ink" : "bg-white"
+              } ${menuOpen ? "opacity-0" : ""}`}
             />
             <span
-              className={`block w-6 h-px bg-brand-white transition-all duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-[9px]" : ""
-              }`}
+              className={`block w-6 h-px transition-all duration-300 ${
+                scrolled ? "bg-brand-ink" : "bg-white"
+              } ${menuOpen ? "-rotate-45 -translate-y-[9px]" : ""}`}
             />
           </button>
         </div>
@@ -94,7 +98,7 @@ export default function Header() {
 
       {/* Mobile menu overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-brand-black flex flex-col justify-center items-center gap-10 transition-all duration-600 md:hidden ${
+        className={`fixed inset-0 z-40 bg-brand-blue-deep flex flex-col justify-center items-center gap-10 transition-all duration-500 md:hidden ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"

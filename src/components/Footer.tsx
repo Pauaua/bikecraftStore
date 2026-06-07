@@ -47,80 +47,78 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white border-t border-brand-blue-light/20">
-      {/* Línea superior — gradiente del logo */}
-      <div className="h-0.5 bg-brand-gradient-h opacity-35" />
+    <footer className="bg-[#0a0a0a] w-full">
 
-      <div className="max-w-screen-xl mx-auto px-6 md:px-10 py-14 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-        {/* Brand */}
-        <div>
-          <Image
-            src="/logo.png"
-            alt="Bikecraft"
-            width={120}
-            height={40}
-            className="h-9 w-auto object-contain mb-3"
-          />
-          {/* Tagline — gris neutro al 50% */}
-          <p className="text-brand-ink/50 text-xs font-light leading-relaxed max-w-xs">
-            Taller especializado en bicicletas urbanas. Barrio Italia, Santiago.
-          </p>
-        </div>
+      {/* Franja principal — ancho completo */}
+      <div className="w-full px-6 md:px-16 xl:px-24 pt-16 pb-12">
 
-        {/* Links de navegación */}
-        <div>
-          {/* Label — azul claro */}
-          <p className="text-[9px] tracking-[0.3em] uppercase text-brand-blue-light font-semibold mb-5">
-            Navegación
-          </p>
-          <ul className="space-y-3">
-            {footerLinks.map((link) => (
-              <li key={link.href}>
-                {/* Links — gris neutro/55%, hover azul medio */}
-                <button
-                  onClick={() => handleNav(link.href)}
-                  className="text-xs text-brand-ink/55 hover:text-brand-blue transition-colors duration-300 tracking-wide font-light"
+        {/* Fila superior: logo + tagline grande */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-8 mb-10 md:mb-14">
+          <div>
+            <Image
+              src="/logo.png"
+              alt="Bikecraft"
+              width={160}
+              height={54}
+              className="h-12 w-auto object-contain mb-5"
+            />
+            <p className="text-xl md:text-2xl lg:text-3xl font-extralight text-white/70 tracking-tight max-w-sm leading-snug">
+              La bicicleta<br />
+              <span className="text-brand-blue-sky">es el camino.</span>
+            </p>
+          </div>
+
+          {/* Redes — alineadas a la derecha arriba */}
+          <div className="flex flex-col gap-4">
+            <p className="text-[10px] tracking-[0.35em] uppercase text-brand-blue-sky/60 font-semibold">
+              Síguenos
+            </p>
+            <div className="flex gap-5">
+              {socials.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  className="w-10 h-10 flex items-center justify-center border border-white/10 text-white/40 hover:border-brand-blue-sky/50 hover:text-brand-blue-sky transition-all duration-300"
                 >
-                  {link.label}
-                </button>
-              </li>
-            ))}
-          </ul>
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Redes */}
-        <div>
-          {/* Label — azul claro */}
-          <p className="text-[9px] tracking-[0.3em] uppercase text-brand-blue-light font-semibold mb-5">
-            Redes
-          </p>
-          <div className="flex gap-4">
-            {socials.map((s) => (
-              <a
-                key={s.name}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.name}
-                  className="text-brand-blue-light hover:text-brand-blue transition-colors duration-300"
+        {/* Línea gradiente separadora — ancho completo */}
+        <div className="w-full h-px bg-brand-gradient-h opacity-20 mb-12" />
+
+        {/* Fila inferior: nav + copyright */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+
+          {/* Links horizontales */}
+          <nav className="flex flex-wrap gap-x-6 md:gap-x-10 gap-y-3">
+            {footerLinks.map((link) => (
+              <button
+                key={link.href}
+                onClick={() => handleNav(link.href)}
+                className="text-xs md:text-sm text-white/45 hover:text-white transition-colors duration-300 tracking-widest uppercase font-light relative group"
               >
-                {s.icon}
-              </a>
+                {link.label}
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-brand-blue-sky transition-all duration-300 group-hover:w-full" />
+              </button>
             ))}
+          </nav>
+
+          {/* Copyright — sin borde */}
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-xs text-white/20 tracking-wide font-light">
+            <span>© {year} Bikecraft</span>
+            <span>Santiago, Chile</span>
+            <span>contacto@bikecraft.cl</span>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar — borde azul claro/15 */}
-      <div className="border-t border-brand-blue-light/15 max-w-screen-xl mx-auto px-6 md:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        {/* Copyright — gris neutro al 30% */}
-        <p className="text-[10px] text-brand-ink/30 tracking-wide">
-          © {year} Bikecraft. Todos los derechos reservados.
-        </p>
-        <p className="text-[10px] text-brand-ink/30 tracking-wide">
-          Santiago, Chile — contacto@bikecraft.cl
-        </p>
-      </div>
     </footer>
   );
 }

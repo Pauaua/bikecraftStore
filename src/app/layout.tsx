@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import BikeCursor from "@/components/BikeCursor";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -58,7 +59,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={inter.variable}>
-      <body className="bg-brand-black text-brand-ink antialiased">{children}</body>
+      <body className="bg-brand-black text-brand-ink antialiased">
+        <BikeCursor />
+        {children}
+      </body>
     </html>
   );
 }

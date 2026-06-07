@@ -168,7 +168,7 @@ export default function Products() {
             Colección
           </p>
           {/* Título — gradiente del logo */}
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-brand-blue-deep">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-brand-blue-deep">
             Productos destacados
           </h2>
         </div>
@@ -191,7 +191,7 @@ export default function Products() {
       </div>
 
       {/* Grid */}
-      <div className="max-w-screen-xl mx-auto px-6 md:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+      <div className="max-w-screen-xl mx-auto px-6 md:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 md:gap-y-12">
         {FEATURED_PRODUCTS.map((product, i) => (
           <ProductCard key={product.id} product={product} index={i} />
         ))}
@@ -211,14 +211,14 @@ function BannerStrip() {
       className="relative mt-20 overflow-hidden"
       style={{
         height: "45vw",
-        minHeight: 280,
+        minHeight: 320,
         maxHeight: 560,
         opacity: inView ? 1 : 0,
         transition: "opacity 1s ease",
       }}
     >
       <Image
-        src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=1920&q=85&auto=format&fit=crop"
+        src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=1920&q=85&auto=format&fit=crop"
         alt="Ciclismo urbano"
         fill
         className="object-cover"
@@ -231,11 +231,11 @@ function BannerStrip() {
           Bikecraft — Santiago
         </p>
         {/* Texto blanco sobre imagen */}
-        <h3 className="text-3xl md:text-5xl lg:text-6xl font-light text-white leading-tight tracking-tight max-w-2xl mb-8">
+        <h3 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-light text-white leading-tight tracking-tight max-w-2xl mb-6 md:mb-8">
           Pasa por el taller.
           <br />
           {/* Azul claro como acento sobre oscuro */}
-          <em className="not-italic font-extralight text-brand-blue-light">Hablemos de tu bici.</em>
+          <em className="not-italic font-extralight text-brand-blue-light">Potenciemos tu bicicleta.</em>
         </h3>
         {/* CTA — gradiente del logo */}
         <button

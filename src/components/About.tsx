@@ -17,14 +17,14 @@ export default function About() {
           ref={imageRef}
           className="relative w-full lg:w-[58%] overflow-hidden"
           style={{
-            minHeight: "60vw",
+            minHeight: "clamp(260px, 65vw, 90vh)",
             opacity: imageInView ? 1 : 0,
             transform: imageInView ? "none" : "translateX(-40px)",
             transition: "opacity 1.1s ease, transform 1.1s ease",
           }}
         >
           <Image
-            src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=1400&q=85&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1400&q=85&auto=format&fit=crop"
             alt="Taller Bikecraft"
             fill
             className="object-cover"
@@ -35,7 +35,7 @@ export default function About() {
         {/* Texto — fondo blanco */}
         <div
           ref={textRef}
-          className="w-full lg:w-[42%] flex flex-col justify-center px-10 md:px-16 lg:px-14 xl:px-20 py-20 lg:py-16 bg-white"
+          className="w-full lg:w-[42%] flex flex-col justify-center px-6 md:px-12 lg:px-14 xl:px-20 py-14 lg:py-16 bg-white"
           style={{
             opacity: textInView ? 1 : 0,
             transform: textInView ? "none" : "translateX(30px)",
@@ -48,7 +48,7 @@ export default function About() {
           </p>
 
           {/* Título — gradiente del logo + azul cielo en italic */}
-          <h2 className="text-3xl md:text-4xl xl:text-[2.8rem] font-semibold leading-[1.1] tracking-tight mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl xl:text-[2.8rem] font-semibold leading-[1.1] tracking-tight mb-6">
             <span className="text-brand-blue-deep">Más que un taller,</span>
             <br />
             <em className="not-italic font-extralight text-brand-blue-sky">
@@ -77,7 +77,7 @@ export default function About() {
           </div>
 
           {/* Stats — números en azul profundo, labels en gris neutro/45% */}
-          <div className="grid grid-cols-3 gap-6 mt-12 pt-10 border-t border-brand-blue-light/25">
+          <div className="grid grid-cols-3 gap-2 md:gap-6 mt-10 md:mt-12 pt-8 md:pt-10 border-t border-brand-blue-light/25">
             {[
               { value: "800+", label: "Bicicletas intervenidas" },
               { value: "6 años", label: "De experiencia" },
@@ -85,7 +85,7 @@ export default function About() {
             ].map((stat) => (
               <div key={stat.label}>
                 {/* Número — azul profundo */}
-                <p className="text-2xl md:text-3xl font-light text-brand-blue-deep mb-1 tracking-tight">
+                <p className="text-xl md:text-3xl font-light text-brand-blue-deep mb-1 tracking-tight">
                   {stat.value}
                 </p>
                 {/* Label — gris neutro al 45% */}
@@ -127,16 +127,16 @@ export default function About() {
         ].map((item, i) => (
           <div
             key={item.title}
-            className={`px-10 py-12 ${i < 2 ? "md:border-r border-brand-blue-light/25" : ""} border-t md:border-t-0 border-brand-blue-light/25 group`}
+            className={`px-6 md:px-10 py-10 md:py-12 ${i < 2 ? "md:border-r border-brand-blue-light/25" : ""} border-t md:border-t-0 border-brand-blue-light/25 group`}
           >
             {/* Underline animado — gradiente del logo */}
             <div className="w-0 h-0.5 bg-brand-gradient-h mb-6 transition-all duration-500 group-hover:w-12" />
             {/* Título de valor — gradación de azules */}
-            <h4 className={`text-base font-semibold mb-2 tracking-wide ${item.titleColor}`}>
+            <h4 className={`text-lg md:text-xl lg:text-2xl font-semibold mb-3 tracking-tight ${item.titleColor}`}>
               {item.title}
             </h4>
             {/* Descripción — gris neutro al 55% */}
-            <p className="text-sm text-brand-ink/55 font-light leading-relaxed">
+            <p className="text-base text-brand-ink/55 font-light leading-relaxed">
               {item.text}
             </p>
           </div>

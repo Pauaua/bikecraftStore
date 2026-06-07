@@ -24,6 +24,13 @@
     overflow-x: hidden;
   }
 
+  /* Cursor personalizado — solo en dispositivos con mouse */
+  @media (hover: hover) and (pointer: fine) {
+    *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 4px;

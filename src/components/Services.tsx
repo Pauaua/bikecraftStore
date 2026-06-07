@@ -6,8 +6,8 @@ import { useInView } from "react-intersection-observer";
 const SERVICES = [
   {
     title: "Mantención Básica",
-    subtitle: "Limpieza + lubricación + ajuste de frenos",
-    label: "Servicio 01",
+    subtitle: "Limpieza · lubricación · ajuste de frenos",
+    label: "01",
     description:
       "Limpieza general, lubricación de cadena, ajuste de frenos y revisión de componentes esenciales para mantener tu bici en óptimas condiciones.",
     imageUrl:
@@ -16,8 +16,8 @@ const SERVICES = [
   },
   {
     title: "Mantención Estándar",
-    subtitle: "Todo lo básico + transmisión + centrado de ruedas",
-    label: "Servicio 02",
+    subtitle: "Básica · transmisión · centrado de ruedas",
+    label: "02",
     description:
       "Incluye todo lo de la básica más ajuste de transmisión, centrado de ruedas, revisión de rodamientos y limpieza profunda de grupo.",
     imageUrl:
@@ -26,8 +26,8 @@ const SERVICES = [
   },
   {
     title: "Mantención Full",
-    subtitle: "Revisión integral con garantía incluida",
-    label: "Servicio 03",
+    subtitle: "Revisión integral · garantía incluida",
+    label: "03",
     description:
       "Servicio completo de revisión integral: desarmado total, limpieza ultrasónica, ajuste de todos los componentes y entrega con garantía.",
     imageUrl:
@@ -36,8 +36,8 @@ const SERVICES = [
   },
   {
     title: "Ajustes y Frenos",
-    subtitle: "Mecánicos e hidráulicos — sangrado incluido",
-    label: "Servicio 04",
+    subtitle: "Mecánicos · hidráulicos · sangrado incluido",
+    label: "04",
     description:
       "Ajuste de frenos (piola, disco mecánico y sangrado hidráulico), afinación de transmisión, cambios y desviadores.",
     imageUrl:
@@ -46,8 +46,8 @@ const SERVICES = [
   },
   {
     title: "Enrayado",
-    subtitle: "Balanceo profesional y cambio de rayos",
-    label: "Servicio 05",
+    subtitle: "Balanceo profesional · cambio de rayos",
+    label: "05",
     description:
       "Balanceo profesional de ruedas, cambio de rayos rotos, ajuste de tensión y alineación de llantas.",
     imageUrl:
@@ -55,13 +55,13 @@ const SERVICES = [
     cta: "Consultar",
   },
   {
-    title: "Retiro y Entrega a Domicilio",
-    subtitle: "Cobertura en toda la Región Metropolitana",
-    label: "Servicio 06",
+    title: "Retiro y Entrega",
+    subtitle: "Cobertura · Región Metropolitana",
+    label: "06",
     description:
       "Retiramos y devolvemos tu bicicleta en tu domicilio dentro de la Región Metropolitana. Zona norte de Santiago con cobertura ampliada.",
     imageUrl:
-      "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=1400&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1400&q=85&auto=format&fit=crop",
     cta: "Reservar",
   },
 ];
@@ -73,81 +73,91 @@ interface ServiceRowProps {
 }
 
 function ServiceRow({ service, index, reverse }: ServiceRowProps) {
-  const { ref: imgRef, inView: imgInView } = useInView({ threshold: 0.1, triggerOnce: true });
-  const { ref: txtRef, inView: txtInView } = useInView({ threshold: 0.1, triggerOnce: true });
+  const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true });
 
   return (
-    <div className={`flex flex-col ${reverse ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[80vh]`}>
-      {/* Image — 62% */}
-      <div
-        ref={imgRef}
-        className="relative w-full lg:w-[62%] overflow-hidden"
-        style={{
-          minHeight: "55vw",
-          opacity: imgInView ? 1 : 0,
-          transform: imgInView ? "none" : reverse ? "translateX(40px)" : "translateX(-40px)",
-          transition: "opacity 1s ease, transform 1s ease",
-        }}
-      >
+    <div
+      ref={ref}
+      className={`flex flex-col ${reverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "none" : "translateY(30px)",
+        transition: `opacity 0.9s ease ${index * 0.04}s, transform 0.9s ease ${index * 0.04}s`,
+      }}
+    >
+      {/* Imagen — 58% */}
+      <div className="relative w-full lg:w-[58%] overflow-hidden" style={{ minHeight: "clamp(260px, 65vw, 90vh)" }}>
         <Image
           src={service.imageUrl}
           alt={service.title}
           fill
-          className="object-cover transition-transform duration-[1200ms] hover:scale-[1.03]"
-          sizes="(max-width: 1024px) 100vw, 62vw"
+          className="object-cover transition-transform duration-[1400ms] hover:scale-[1.04]"
+          sizes="(max-width: 1024px) 100vw, 58vw"
         />
+        {/* Overlay azul muy sutil */}
+        <div className="absolute inset-0 bg-brand-blue-deep/10" />
       </div>
 
-      {/* Text — 38% — fondo siempre blanco */}
-      <div
-        ref={txtRef}
-        className="w-full lg:w-[38%] flex flex-col justify-center px-10 md:px-16 lg:px-14 xl:px-20 py-16 lg:py-0 bg-white"
-        style={{
-          opacity: txtInView ? 1 : 0,
-          transform: txtInView ? "none" : reverse ? "translateX(-40px)" : "translateX(40px)",
-          transition: `opacity 1s ease ${index * 0.05}s, transform 1s ease ${index * 0.05}s`,
-        }}
-      >
-        {/* Label — azul medio */}
-        <span className="inline-block text-[10px] tracking-[0.35em] uppercase font-semibold text-brand-blue mb-5">
+      {/* Panel de texto — 42% */}
+      <div className="relative w-full lg:w-[42%] flex flex-col justify-center px-6 md:px-12 lg:px-14 xl:px-20 py-14 lg:py-0 bg-white overflow-hidden">
+
+        {/* Número fantasma de fondo */}
+        <span
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-[18vw] lg:text-[10vw] font-black text-brand-blue-deep/[0.04] leading-none select-none pointer-events-none"
+          aria-hidden
+        >
           {service.label}
         </span>
 
-        {/* Title — azul profundo */}
-        <h3 className="text-4xl md:text-5xl xl:text-6xl font-semibold text-brand-blue-deep tracking-tight leading-[1.05] mb-5">
-          {service.title}
-        </h3>
+        {/* Barra lateral de acento */}
+        <div className={`absolute top-0 ${reverse ? "right-0" : "left-0"} w-1 h-full bg-brand-gradient opacity-60`} />
 
-        {/* Separator — gradiente del logo */}
-        <div className="w-10 h-0.5 bg-brand-gradient-h mb-5" />
+        {/* Contenido */}
+        <div className="relative z-10">
+          {/* Número + label */}
+          <div className="flex items-center gap-3 mb-6">
+            <span className="text-[10px] tracking-[0.4em] uppercase font-bold text-brand-blue">
+              Servicio {service.label}
+            </span>
+            <div className="flex-1 h-px bg-brand-blue-light/40 max-w-[40px]" />
+          </div>
 
-        {/* Subtitle — azul cielo */}
-        <p className="text-xs tracking-wide text-brand-blue-sky font-semibold uppercase mb-5">
-          {service.subtitle}
-        </p>
+          {/* Título */}
+          <h3 className="text-3xl sm:text-4xl md:text-5xl xl:text-[3.5rem] font-semibold text-brand-blue-deep tracking-tight leading-[1.05] mb-4">
+            {service.title}
+          </h3>
 
-        {/* Body text — gris neutro #1A1A1A al 60% */}
-        <p className="text-brand-ink/60 font-light leading-relaxed text-base md:text-lg mb-8 max-w-sm">
-          {service.description}
-        </p>
+          {/* Subtítulo */}
+          <p className="text-sm tracking-wide text-brand-blue-sky font-medium mb-6">
+            {service.subtitle}
+          </p>
 
-        {/* CTA — azul medio, hover azul profundo */}
-        <button
-          onClick={() =>
-            document.querySelector("#contacto")?.scrollIntoView({ behavior: "smooth" })
-          }
-          className="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] uppercase font-semibold text-brand-blue hover:text-brand-blue-deep transition-colors duration-300 w-fit"
-        >
-          {service.cta}
-          <svg
-            className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+          {/* Separador */}
+          <div className="w-12 h-0.5 bg-brand-gradient-h mb-6" />
+
+          {/* Descripción */}
+          <p className="text-brand-ink/55 font-light leading-relaxed text-sm md:text-base lg:text-lg mb-8 md:mb-10 max-w-full md:max-w-xs">
+            {service.description}
+          </p>
+
+          {/* CTA */}
+          <button
+            onClick={() =>
+              document.querySelector("#contacto")?.scrollIntoView({ behavior: "smooth" })
+            }
+            className="group inline-flex items-center gap-4 bg-brand-blue-deep text-white text-[11px] tracking-[0.3em] uppercase font-semibold px-7 py-3.5 hover:bg-brand-blue transition-colors duration-300"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </button>
+            {service.cta}
+            <svg
+              className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -158,38 +168,47 @@ export default function Services() {
 
   return (
     <section id="servicios" className="bg-white">
-      {/* Header */}
+
+      {/* Header de sección */}
       <div
         ref={ref}
-        className="max-w-screen-xl mx-auto px-6 md:px-10 pt-24 pb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
+        className="w-full px-6 md:px-16 xl:px-24 pt-16 md:pt-24 pb-10 md:pb-16"
         style={{
           opacity: inView ? 1 : 0,
           transform: inView ? "none" : "translateY(20px)",
           transition: "opacity 0.7s ease, transform 0.7s ease",
         }}
       >
-        <div>
-          {/* Label — azul medio */}
-          <p className="text-[10px] tracking-[0.35em] uppercase text-brand-blue font-semibold mb-3">
-            Lo que hacemos
-          </p>
-          {/* Título principal — gradiente del logo */}
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-brand-blue-deep">
-            Servicios
-          </h2>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <p className="text-[10px] tracking-[0.4em] uppercase text-brand-blue font-bold mb-4">
+              Lo que hacemos
+            </p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-semibold tracking-tight text-brand-blue-deep leading-none">
+              Servicios
+            </h2>
+          </div>
+          <div className="md:text-right max-w-xs">
+            <p className="text-base text-brand-ink/45 font-light leading-relaxed">
+              Cada bicicleta es diferente.<br />
+              Cada ciclista también.
+            </p>
+          </div>
         </div>
-        {/* Descripción — gris neutro al 50% */}
-        <p className="text-sm text-brand-ink/50 max-w-xs font-light leading-relaxed">
-          Cada bicicleta es diferente. Cada ciclista también. Trabajamos con esa premisa en cada proyecto.
-        </p>
+
+        {/* Línea separadora full width */}
+        <div className="mt-12 h-px bg-brand-gradient-h opacity-15" />
       </div>
 
-      {/* Separator — gradiente del logo al 20% */}
-      <div className="h-px bg-brand-gradient-h opacity-20 mx-6 md:mx-10" />
-
+      {/* Servicios */}
       <div className="overflow-hidden">
         {SERVICES.map((service, i) => (
-          <ServiceRow key={service.title} service={service} index={i} reverse={i % 2 !== 0} />
+          <div key={service.title}>
+            <ServiceRow service={service} index={i} reverse={i % 2 !== 0} />
+            {i < SERVICES.length - 1 && (
+              <div className="h-px bg-brand-blue-light/20" />
+            )}
+          </div>
         ))}
       </div>
     </section>
